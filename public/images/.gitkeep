@@ -1,0 +1,7 @@
+Place project screenshots in this folder.
+Recommended:
+- lms.png
+- school-management.png
+- salon-app.png
+
+Then update the project cards in /components/sections/projects.tsx to use next/image.
