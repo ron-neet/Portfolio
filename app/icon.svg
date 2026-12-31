@@ -1,12 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
-  <defs>
-    <linearGradient id="g" x1="0%" y1="0%" x2="100%" y2="100%">
-      <stop offset="0%" style="stop-color:#8b5cf6;stop-opacity:1" />
-      <stop offset="100%" style="stop-color:#3b82f6;stop-opacity:1" />
-    </linearGradient>
-  </defs>
-  <rect width="64" height="64" rx="16" fill="#0a0a0a"/>
-  <rect x="1" y="1" width="62" height="62" rx="15" fill="none" stroke="url(#g)" stroke-width="2" opacity="0.9"/>
-  <text x="32" y="38" font-family="Arial, Helvetica, sans-serif" font-size="26" font-weight="700" fill="#f5f5f5" text-anchor="middle" letter-spacing="1">RS</text>
-  <circle cx="50" cy="18" r="3" fill="#8b5cf6"/>
+  <rect width="64" height="64" rx="6" fill="#080A0C"/>
+  <rect x="1" y="1" width="62" height="62" rx="5" fill="none" stroke="#B6F36B" stroke-opacity="0.35" stroke-width="1.5"/>
+  <text x="32" y="40" font-family="Arial, Helvetica, sans-serif" font-size="26" font-weight="700" fill="#F5F7FA" text-anchor="middle" letter-spacing="1">RS</text>
+  <circle cx="51" cy="14" r="3" fill="#B6F36B"/>
 </svg>

@@ -4,7 +4,7 @@ export const siteConfig = {
   title: "Ronit Shrestha — Java / Laravel Developer & DevOps Engineer",
   description:
     "Portfolio of Ronit Shrestha, a Java / Laravel Developer and DevOps Engineer based in Kathmandu, Nepal. Building scalable backend systems, modern applications, and reliable infrastructure.",
-  url: "https://ronit-shrestha.vercel.app",
+  url: "https://ronits.com.np",
   location: "Kathmandu, Nepal",
   email: "ronit.shrestha2005@gmail.com",
   github: "https://github.com/ron-neet",
@@ -29,13 +29,144 @@ export type NavItem = {
 export const navItems: NavItem[] = [
   { label: "Home", href: "#home" },
   { label: "About", href: "#about" },
-  { label: "Experience", href: "#experience" },
   { label: "Skills", href: "#skills" },
-  { label: "Pipeline", href: "#pipeline" },
   { label: "Projects", href: "#projects" },
+  { label: "Pipeline", href: "#pipeline" },
+  { label: "Experience", href: "#experience" },
   { label: "Education", href: "#education" },
   { label: "Contact", href: "#contact" },
 ];
+
+export const projectImages: Record<string, string> = {
+  "Learning Management System": "/images/projects/lms.jpg",
+  "School Management System": "/images/projects/sms.jpg",
+  "Salon Web Application": "/images/projects/salon.jpg",
+  "E-commerce Platform – Softix Shop": "/images/projects/shop.jpg",
+  "Personal Finance Tracker": "/images/projects/finance.jpg",
+  "Blog Application (Backend)": "/images/projects/blog.jpg",
+  "Smart Finance Manager": "/images/projects/smart-finance.jpg",
+};
+
+export type SkillGroup = {
+  id: string;
+  title: string;
+  code: string;
+  source?: string;
+  skills: string[];
+};
+
+export const skillGroups: SkillGroup[] = [
+  {
+    id: "languages",
+    title: "Programming Languages",
+    code: "LANG",
+    source: "Languages & Frameworks",
+    skills: ["Java", "PHP", "JavaScript"],
+  },
+  {
+    id: "backend",
+    title: "Backend Development",
+    code: "API",
+    source: "Backend & Architecture",
+    skills: [
+      "Spring Boot",
+      "Laravel",
+      "REST API Development",
+      "MVC",
+      "Eloquent ORM",
+      "JWT Authentication",
+      "RBAC",
+      "SOLID Principles",
+      "Clean Code",
+      "Layered Architecture",
+    ],
+  },
+  {
+    id: "frontend",
+    title: "Frontend Development",
+    code: "UI",
+    skills: ["React"],
+  },
+  {
+    id: "databases",
+    title: "Databases & Messaging",
+    code: "DATA",
+    skills: ["MySQL", "PostgreSQL", "Redis", "Kafka", "WebSockets"],
+  },
+  {
+    id: "devops",
+    title: "DevOps & Infrastructure",
+    code: "OPS",
+    skills: [
+      "Docker",
+      "Jenkins",
+      "CI/CD",
+      "Linux",
+      "SSH",
+      "Kubernetes",
+      "Terraform",
+      "ELK Stack",
+    ],
+  },
+  {
+    id: "tools",
+    title: "Development Tools",
+    code: "TOOLS",
+    skills: ["Git", "GitHub", "Composer", "Postman", "Swagger", "Jira", "Trello"],
+  },
+];
+
+export const ecosystemGroups = [
+  {
+    id: "production",
+    title: "Used in professional & project work",
+    note: "Frameworks, languages, data stores, and delivery tools present in the experience and project work above.",
+    technologies: [
+      "Java",
+      "Spring Boot",
+      "PHP",
+      "Laravel",
+      "JavaScript",
+      "React",
+      "MySQL",
+      "PostgreSQL",
+      "Redis",
+      "Kafka",
+      "WebSockets",
+      "Docker",
+      "Jenkins",
+      "CI/CD",
+      "Linux",
+      "SSH",
+      "Git",
+      "GitHub",
+      "Composer",
+      "Postman",
+      "Swagger",
+      "Jira",
+      "Trello",
+      "Spring Security",
+      "Apache POI",
+      "REST API Development",
+      "Pusher",
+      "Khalti",
+      "eSewa",
+    ],
+  },
+  {
+    id: "experience",
+    title: "Skills & infrastructure familiarity",
+    note: "Listed in the technical skill set; no production tenure is implied where project work is not described.",
+    technologies: ["Kubernetes", "Terraform", "ELK Stack", "MVC", "Eloquent ORM", "JWT Authentication", "RBAC", "SOLID Principles", "Clean Code", "Layered Architecture"],
+  },
+  {
+    id: "certified",
+    title: "Certified & foundational",
+    note: "AWS Cloud Practitioner Essentials — foundational understanding of AWS cloud concepts, services, security, and pricing.",
+    technologies: ["AWS"],
+  },
+] as const;
+
 
 export const aboutParagraphs = [
   "I am a Java and Laravel Developer with hands-on experience developing backend systems, REST APIs, enterprise applications and deployment pipelines.",

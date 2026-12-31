@@ -2,18 +2,8 @@
 
 import { useEffect, useState } from "react";
 import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
-import { ArrowUpRight, Download, X } from "lucide-react";
-import { siteConfig } from "@/data/site";
-
-const links = [
-  { label: "Home", href: "#home" },
-  { label: "About", href: "#about" },
-  { label: "Projects", href: "#projects" },
-  { label: "Pipeline", href: "#pipeline" },
-  { label: "Skills", href: "#skills" },
-  { label: "Experience", href: "#experience" },
-  { label: "Contact", href: "#contact" },
-];
+import { ArrowUpRight, Command, Download, X } from "lucide-react";
+import { navItems, siteConfig } from "@/data/site";
 
 export function Navbar() {
   const [open, setOpen] = useState(false);
@@ -29,15 +19,17 @@ export function Navbar() {
   }, []);
 
   useEffect(() => {
-    const ids = links.map((l) => l.href.slice(1));
-    const sections = ids.map((id) => document.getElementById(id)).filter(Boolean) as HTMLElement[];
+    const ids = navItems.map((l) => l.href.slice(1));
+    const sections = ids
+      .map((id) => document.getElementById(id))
+      .filter(Boolean) as HTMLElement[];
     const obs = new IntersectionObserver(
       (entries) => {
         entries.forEach((e) => {
           if (e.isIntersecting) setActive(e.target.id);
         });
       },
-      { rootMargin: "-20% 0px -60% 0px", threshold: 0 }
+      { rootMargin: "-25% 0px -60% 0px", threshold: 0 }
     );
     sections.forEach((s) => obs.observe(s));
     return () => obs.disconnect();
@@ -45,74 +37,123 @@ export function Navbar() {
 
   useEffect(() => {
     if (!open) return;
-    const onResize = () => { if (window.innerWidth >= 1024) setOpen(false); };
+    const onResize = () => {
+      if (window.innerWidth >= 1024) setOpen(false);
+    };
+    const onKey = (e: KeyboardEvent) => {
+      if (e.key === "Escape") setOpen(false);
+    };
     window.addEventListener("resize", onResize);
-    return () => window.removeEventListener("resize", onResize);
+    window.addEventListener("keydown", onKey);
+    return () => {
+      window.removeEventListener("resize", onResize);
+      window.removeEventListener("keydown", onKey);
+    };
   }, [open]);
 
   useEffect(() => {
     document.body.style.overflow = open ? "hidden" : "";
-    return () => { document.body.style.overflow = ""; };
+    return () => {
+      document.body.style.overflow = "";
+    };
   }, [open]);
 
   const go = (href: string) => {
     setOpen(false);
     const el = document.getElementById(href.slice(1));
     if (el) {
-      el.scrollIntoView({ behavior: "smooth", block: "start" });
+      el.scrollIntoView({ behavior: reduce ? "auto" : "smooth", block: "start" });
       history.pushState(null, "", href);
     }
   };
 
   return (
     <>
-      <header className={`fixed top-0 left-0 right-0 z-50 transition-all duration-300 ${scrolled ? "bg-[#f5f1ec]/88 backdrop-blur-md border-b border-black/[0.06]" : "bg-transparent"}`}>
-        <nav className="mx-auto flex h-[72px] max-w-[1600px] items-center justify-between px-5 sm:px-8 lg:px-12" aria-label="Primary">
+      <header
+        className={`fixed inset-x-0 top-0 z-50 transition-all duration-300 ${
+          scrolled || open
+            ? "border-b border-white/10 bg-[#080A0C]/88 backdrop-blur-md"
+            : "border-b border-transparent bg-transparent"
+        }`}
+      >
+        <nav
+          className="mx-auto flex h-[72px] max-w-[1600px] items-center justify-between gap-4 px-5 sm:px-8 lg:px-12"
+          aria-label="Primary"
+        >
           <a
             href="#home"
-            onClick={(e) => { e.preventDefault(); go("#home"); }}
-            className="group relative z-10 flex items-center gap-3"
-            aria-label="Go to home"
+            onClick={(e) => {
+              e.preventDefault();
+              go("#home");
+            }}
+            className="relative z-10 flex items-center gap-3"
+            aria-label="Ronit Shrestha — go to home"
           >
-            <span className={`font-display text-[17px] font-700 tracking-[0.18em] uppercase transition-colors duration-300 ${scrolled || open ? "text-[#111]" : "text-white"}`}>
-              Ronit<span className="text-[#7ee7c0]">.</span>
+            <span className="relative flex h-9 w-9 items-center justify-center border border-white/15 bg-[#101418] font-display text-[13px] font-bold tracking-[0.04em] text-[var(--text)]">
+              {siteConfig.shortName}
+              <span className="absolute -top-[3px] -right-[3px] h-[5px] w-[5px] bg-[var(--accent)]" />
+            </span>
+            <span className="hidden font-mono text-[11px] tracking-[0.14em] text-[var(--muted)] uppercase sm:inline">
+              {siteConfig.name}
             </span>
           </a>
 
-          <div className="hidden items-center gap-8 lg:flex">
-            {links.map((l) => {
+          <div className="hidden items-center gap-5 lg:flex xl:gap-7">
+            {navItems.map((l) => {
               const isActive = active === l.href.slice(1);
               return (
                 <a
                   key={l.href}
                   href={l.href}
-                  onClick={(e) => { e.preventDefault(); go(l.href); }}
-                  className={`relative font-display text-[15px] font-600 tracking-[0.14em] uppercase transition-colors duration-200 ${
-                    scrolled
-                      ? isActive ? "text-[#111]" : "text-[#66615b] hover:text-[#111]"
-                      : isActive ? "text-white" : "text-white/78 hover:text-white"
+                  onClick={(e) => {
+                    e.preventDefault();
+                    go(l.href);
+                  }}
+                  className={`relative py-2 font-mono text-[10px] font-medium tracking-[0.14em] uppercase transition-colors duration-200 xl:text-[11px] ${
+                    isActive
+                      ? "text-[var(--accent)]"
+                      : "text-[var(--muted)] hover:text-[var(--text)]"
                   }`}
                   aria-current={isActive ? "true" : undefined}
                 >
                   {l.label}
-                  {isActive && <span className={`absolute -bottom-2 left-0 h-px w-full ${scrolled ? "bg-[#111]" : "bg-white"}`} />}
+                  {isActive && (
+                    <span className="absolute -bottom-0.5 left-0 h-px w-full bg-[var(--accent)]" />
+                  )}
                 </a>
               );
             })}
           </div>
 
-          <div className="flex items-center gap-3">
+          <div className="flex items-center gap-2.5">
+            <button
+              type="button"
+              aria-label="Open quick navigation"
+              onClick={() => window.dispatchEvent(new Event("open-command-palette"))}
+              className="hidden items-center gap-2 border border-white/12 px-3 py-2.5 font-mono text-[10px] tracking-[0.12em] text-[var(--dim)] uppercase transition-colors hover:border-[var(--accent)]/40 hover:text-[var(--accent)] sm:inline-flex"
+            >
+              <Command className="h-3 w-3" aria-hidden="true" />
+              K
+            </button>
             <a
               href={siteConfig.cvPath}
               download={siteConfig.cvFileName}
-              className={`hidden sm:inline-flex items-center gap-2 rounded-full px-5 py-3 font-display text-[12px] font-700 tracking-[0.12em] uppercase transition-all duration-300 ${
-                scrolled
-                  ? "border border-[#111]/15 text-[#111] hover:bg-[#111] hover:text-white"
-                  : "border border-white/35 text-white hover:bg-white hover:text-[#111]"
-              }`}
+              className="hidden items-center gap-2 border border-white/15 px-3.5 py-2.5 font-mono text-[10px] tracking-[0.12em] text-[var(--muted)] uppercase transition-colors hover:border-[var(--accent)]/50 hover:text-[var(--accent)] xl:inline-flex"
+              aria-label="Download CV"
             >
               <Download className="h-3.5 w-3.5" aria-hidden="true" />
               CV
+            </a>
+            <a
+              href="#contact"
+              onClick={(e) => {
+                e.preventDefault();
+                go("#contact");
+              }}
+              className="hidden items-center gap-2 border border-[var(--accent)]/45 bg-[var(--accent)]/8 px-4 py-2.5 font-display text-[11px] font-bold tracking-[0.12em] text-[var(--accent)] uppercase transition-all hover:bg-[var(--accent)] hover:text-[#080A0C] sm:inline-flex"
+            >
+              Contact
+              <ArrowUpRight className="h-3.5 w-3.5" aria-hidden="true" />
             </a>
             <button
               type="button"
@@ -120,18 +161,14 @@ export function Navbar() {
               aria-expanded={open}
               aria-controls="site-menu"
               onClick={() => setOpen((v) => !v)}
-              className={`relative z-10 inline-flex h-11 w-11 items-center justify-center rounded-full border transition-all duration-300 ${
-                open
-                  ? "border-[#111]/15 bg-[#111] text-white"
-                  : scrolled
-                    ? "border-[#111]/15 text-[#111] hover:bg-[#111] hover:text-white"
-                    : "border-white/35 text-white hover:bg-white hover:text-[#111]"
-              }`}
+              className="relative z-10 inline-flex h-11 w-11 items-center justify-center border border-white/15 text-[var(--text)] transition-colors hover:border-[var(--accent)] hover:text-[var(--accent)] lg:hidden"
             >
-              {open ? <X className="h-5 w-5" /> : (
+              {open ? (
+                <X className="h-5 w-5" />
+              ) : (
                 <span className="flex flex-col gap-[5px]" aria-hidden="true">
-                  <span className={`block h-[1.5px] w-5 ${open ? "bg-white" : "bg-current"}`} />
-                  <span className={`block h-[1.5px] w-5 ${open ? "bg-white" : "bg-current"}`} />
+                  <span className="block h-[1.5px] w-5 bg-current" />
+                  <span className="block h-[1.5px] w-5 bg-current" />
                 </span>
               )}
             </button>
@@ -143,55 +180,75 @@ export function Navbar() {
         {open && (
           <motion.div
             id="site-menu"
-            initial={reduce ? { opacity: 1 } : { opacity: 0 }}
-            animate={{ opacity: 1 }}
-            exit={reduce ? { opacity: 0 } : { opacity: 0 }}
-            transition={{ duration: 0.28 }}
-            className="fixed inset-0 z-40 bg-[#f5f1ec]"
+            initial={reduce ? { opacity: 1 } : { opacity: 0, y: -12 }}
+            animate={{ opacity: 1, y: 0 }}
+            exit={reduce ? { opacity: 0 } : { opacity: 0, y: -12 }}
+            transition={{ duration: 0.28, ease: [0.22, 1, 0.36, 1] }}
+            className="fixed inset-0 z-40 overflow-y-auto bg-[#080A0C] tech-grid-fine"
           >
-            <div className="mx-auto flex h-full max-w-[1600px] flex-col px-5 pt-28 pb-10 sm:px-8 lg:px-12">
-              <div className="grid flex-1 gap-10 lg:grid-cols-[1fr_auto] lg:items-end">
+            <div className="mx-auto flex min-h-full max-w-[1600px] flex-col px-5 pt-28 pb-10 sm:px-8 lg:px-12">
+              <div className="grid flex-1 gap-10 lg:grid-cols-[1fr_320px] lg:items-end">
                 <div>
-                  <p className="section-label mb-8">Navigation</p>
+                  <p className="section-eyebrow mb-6">Navigation</p>
                   <div className="flex flex-col">
-                    {links.map((l, i) => (
+                    {navItems.map((l, i) => (
                       <motion.a
                         key={l.href}
                         href={l.href}
-                        onClick={(e) => { e.preventDefault(); go(l.href); }}
-                        initial={reduce ? false : { opacity: 0, y: 24 }}
+                        onClick={(e) => {
+                          e.preventDefault();
+                          go(l.href);
+                        }}
+                        initial={reduce ? false : { opacity: 0, y: 18 }}
                         animate={{ opacity: 1, y: 0 }}
-                        transition={{ delay: reduce ? 0 : 0.04 + i * 0.04, duration: 0.5, ease: [0.22, 1, 0.36, 1] }}
-                        className="group flex items-baseline gap-5 border-b border-black/[0.08] py-4 sm:py-5"
+                        transition={{
+                          delay: reduce ? 0 : 0.03 + i * 0.035,
+                          duration: 0.45,
+                          ease: [0.22, 1, 0.36, 1],
+                        }}
+                        className="group flex items-baseline gap-4 border-b border-white/10 py-3.5 sm:py-4"
                       >
-                        <span className="font-display text-[12px] tracking-[0.16em] text-[#8a847d]">0{i + 1}</span>
-                        <span className="font-display text-[clamp(2.2rem,7vw,5rem)] font-700 leading-[0.95] tracking-[-0.04em] text-[#111] transition-transform duration-300 group-hover:translate-x-3">
+                        <span className="font-mono text-[10px] text-[var(--dim)]">
+                          0{i + 1}
+                        </span>
+                        <span className="font-display text-[clamp(1.9rem,6vw,4rem)] font-700 leading-[0.95] tracking-[-0.04em] text-[var(--text)] transition-transform duration-300 group-hover:translate-x-2 group-hover:text-[var(--accent)]">
                           {l.label}
                         </span>
                       </motion.a>
                     ))}
                   </div>
                 </div>
-                <div className="lg:pb-4">
-                  <p className="section-label mb-5">Get in touch</p>
-                  <a href={`mailto:${siteConfig.email}`} className="block text-[15px] text-[#333] underline decoration-black/20 underline-offset-4 hover:decoration-[#7ee7c0]">
+                <div className="border-t border-white/10 pt-6 lg:border-t-0 lg:pt-0">
+                  <p className="section-eyebrow mb-5">Get in touch</p>
+                  <a
+                    href={`mailto:${siteConfig.email}`}
+                    className="break-all text-[15px] text-[var(--text)] underline decoration-white/20 underline-offset-4 hover:decoration-[var(--accent)]"
+                  >
                     {siteConfig.email}
                   </a>
-                  <p className="mt-3 text-[14px] text-[#6a6560]">{siteConfig.location}</p>
-                  <div className="mt-8 flex flex-col gap-3">
+                  <p className="mt-3 text-[13px] text-[var(--muted)]">
+                    {siteConfig.location}
+                  </p>
+                  <div className="mt-7 grid grid-cols-2 gap-3">
                     {[
                       { label: "GitHub", href: siteConfig.github },
                       { label: "LinkedIn", href: siteConfig.linkedin },
                       { label: "Facebook", href: siteConfig.facebook },
                       { label: "Instagram", href: siteConfig.instagram },
                     ].map((s) => (
-                      <a key={s.label} href={s.href} target="_blank" rel="noopener noreferrer" className="group inline-flex items-center gap-2 text-[14px] text-[#333] hover:text-[#111]">
+                      <a
+                        key={s.label}
+                        href={s.href}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="inline-flex items-center justify-between border border-white/10 px-3 py-2.5 font-mono text-[11px] text-[var(--muted)] transition-colors hover:border-[var(--accent)]/40 hover:text-[var(--accent)]"
+                      >
                         {s.label}
-                        <ArrowUpRight className="h-3.5 w-3.5 text-[#888] transition-transform group-hover:-translate-y-0.5 group-hover:translate-x-0.5 group-hover:text-[#7ee7c0]" />
+                        <ArrowUpRight className="h-3.5 w-3.5" aria-hidden="true" />
                       </a>
                     ))}
                   </div>
-                  <a href={siteConfig.cvPath} download={siteConfig.cvFileName} className="btn-primary mt-8">
+                  <a href={siteConfig.cvPath} download={siteConfig.cvFileName} className="btn-accent mt-7 w-full">
                     <Download className="h-4 w-4" aria-hidden="true" />
                     Download CV
                   </a>

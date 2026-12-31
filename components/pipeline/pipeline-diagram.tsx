@@ -13,7 +13,7 @@ function edgeColor(status: NodeStatus, dimmed: boolean) {
   if (dimmed) return "rgba(255,255,255,0.04)";
   switch (status) {
     case "active":
-      return "rgba(126,231,192,0.85)";
+      return "rgba(182,243,107,0.9)";
     case "success":
       return "rgba(52,211,153,0.6)";
     case "error":
@@ -30,7 +30,7 @@ function edgeColor(status: NodeStatus, dimmed: boolean) {
 function edgeGlow(status: NodeStatus) {
   switch (status) {
     case "active":
-      return "rgba(126,231,192,0.35)";
+      return "rgba(182,243,107,0.28)";
     case "success":
       return "rgba(52,211,153,0.2)";
     case "error":
@@ -92,18 +92,18 @@ export function PipelineDiagram({
   const animateParticles = !reduce && isRunning;
 
   return (
-    <div className="relative h-full w-full min-h-0 overflow-hidden rounded-2xl border border-white/[0.07] bg-[#0d1315]/75">
-      <div className="pointer-events-none absolute inset-0 overflow-hidden rounded-2xl">
-        <div className="absolute inset-0 bg-[radial-gradient(ellipse_70%_55%_at_50%_35%,rgba(126,231,192,0.10),transparent_70%)]" />
+    <div className="relative h-full w-full min-h-0 overflow-hidden rounded-[2px] border border-white/[0.07] bg-[#101418]/75">
+      <div className="pointer-events-none absolute inset-0 overflow-hidden rounded-[2px]">
+        <div className="absolute inset-0 bg-[radial-gradient(ellipse_70%_55%_at_50%_35%,rgba(182,243,107,0.08),transparent_70%)]" />
         <div className="absolute inset-0 bg-[linear-gradient(to_right,rgba(255,255,255,0.016)_1px,transparent_1px),linear-gradient(to_bottom,rgba(255,255,255,0.016)_1px,transparent_1px)] bg-[size:40px_40px]" />
         <div className="absolute top-0 left-0 right-0 h-px bg-gradient-to-r from-transparent via-white/10 to-transparent" />
         <motion.div
-          className="absolute -left-20 top-1/3 h-48 w-48 rounded-full bg-[#7ee7c0]/[0.06] blur-3xl"
+          className="absolute -left-20 top-1/3 h-48 w-48 rounded-full bg-[#b6f36b]/[0.06] blur-3xl"
           animate={reduce ? undefined : { x: [0, 50, 0], y: [0, -25, 0], opacity: [0.6, 1, 0.6] }}
           transition={{ duration: 10, repeat: Infinity, ease: "easeInOut" }}
         />
         <motion.div
-          className="absolute right-[8%] bottom-10 h-40 w-40 rounded-full bg-[#5fbfa8]/[0.05] blur-3xl"
+          className="absolute right-[8%] bottom-10 h-40 w-40 rounded-full bg-[#65d9e8]/[0.05] blur-3xl"
           animate={reduce ? undefined : { x: [0, -30, 0], y: [0, 20, 0], opacity: [0.5, 0.9, 0.5] }}
           transition={{ duration: 12, repeat: Infinity, ease: "easeInOut" }}
         />
@@ -116,19 +116,19 @@ export function PipelineDiagram({
 
       {/* HUD labels */}
       <div className="absolute top-2.5 left-3 z-20 flex items-center gap-2">
-        <span className="inline-flex items-center gap-2 rounded-full border border-white/[0.08] bg-[#121318]/85 px-2.5 py-1 text-[9px] font-mono tracking-[0.08em] text-[#8f9896] uppercase backdrop-blur-sm">
+        <span className="inline-flex items-center gap-2 rounded-full border border-white/[0.08] bg-[#101418]/85 px-2.5 py-1 text-[9px] font-mono tracking-[0.08em] text-[#a0aab5] uppercase backdrop-blur-sm">
           <span className={`h-1.5 w-1.5 rounded-full ${branch === "dev" ? "bg-emerald-400 shadow-[0_0_8px_rgba(52,211,153,0.9)]" : "bg-[#5f636c]"}`} />
           Dev → Staging
         </span>
-        <span className="inline-flex items-center gap-2 rounded-full border border-white/[0.08] bg-[#121318]/85 px-2.5 py-1 text-[9px] font-mono tracking-[0.08em] text-[#8f9896] uppercase backdrop-blur-sm">
-          <span className={`h-1.5 w-1.5 rounded-full ${branch === "main" ? "bg-[#8b8cf8] shadow-[0_0_8px_rgba(139,140,248,0.9)]" : "bg-[#5f636c]"}`} />
+        <span className="inline-flex items-center gap-2 rounded-full border border-white/[0.08] bg-[#101418]/85 px-2.5 py-1 text-[9px] font-mono tracking-[0.08em] text-[#a0aab5] uppercase backdrop-blur-sm">
+          <span className={`h-1.5 w-1.5 rounded-full ${branch === "main" ? "bg-[#65d9e8] shadow-[0_0_8px_rgba(101,217,232,0.9)]" : "bg-[#5f636c]"}`} />
           Main → Production
         </span>
       </div>
 
-      <div className="absolute top-2.5 right-3 z-20 flex items-center gap-2 rounded-full border border-white/[0.08] bg-[#121318]/85 px-2.5 py-1 backdrop-blur-sm">
-        <span className={`h-1.5 w-1.5 rounded-full ${isRunning ? "bg-[#7ee7c0] shadow-[0_0_8px_rgba(126,231,192,0.9)]" : "bg-[#5f636c]"}`} />
-        <span className="font-mono text-[9px] tracking-[0.1em] text-[#8f9896] uppercase">
+      <div className="absolute top-2.5 right-3 z-20 flex items-center gap-2 rounded-full border border-white/[0.08] bg-[#101418]/85 px-2.5 py-1 backdrop-blur-sm">
+        <span className={`h-1.5 w-1.5 rounded-full ${isRunning ? "bg-[#b6f36b] shadow-[0_0_8px_rgba(182,243,107,0.9)]" : "bg-[#5f636c]"}`} />
+        <span className="font-mono text-[9px] tracking-[0.1em] text-[#a0aab5] uppercase">
           {isRunning ? "Live simulation" : "Standby"}
         </span>
       </div>
@@ -150,7 +150,7 @@ export function PipelineDiagram({
             aria-hidden="true"
           >
             <defs>
-              <filter id="glow-blue" x="-20%" y="-20%" width="140%" height="140%">
+              <filter id="glow-cyan" x="-20%" y="-20%" width="140%" height="140%">
                 <feGaussianBlur stdDeviation="4" result="blur" />
                 <feMerge>
                   <feMergeNode in="blur" />
@@ -189,7 +189,7 @@ export function PipelineDiagram({
                       strokeWidth={isActive ? 6 : 4}
                       strokeLinecap="round"
                       fill="none"
-                      filter={isActive ? "url(#glow-blue)" : isDone ? "url(#glow-green)" : es.status === "waiting" ? "url(#glow-amber)" : undefined}
+                      filter={isActive ? "url(#glow-cyan)" : isDone ? "url(#glow-green)" : es.status === "waiting" ? "url(#glow-amber)" : undefined}
                     />
                   )}
                   <path
@@ -204,7 +204,7 @@ export function PipelineDiagram({
                   {showFlow && (
                     <motion.path
                       d={edge.path}
-                      stroke={isActive ? "rgba(175,215,255,0.95)" : "rgba(110,231,183,0.5)"}
+                      stroke={isActive ? "rgba(182,243,107,0.95)" : "rgba(182,243,107,0.5)"}
                       strokeWidth={isActive ? 2.4 : 1.6}
                       strokeLinecap="round"
                       fill="none"
@@ -217,7 +217,7 @@ export function PipelineDiagram({
                   {(isDone && !es.dimmed && !showFlow) && (
                     <path
                       d={edge.path}
-                      stroke="rgba(110,231,183,0.26)"
+                      stroke="rgba(182,243,107,0.26)"
                       strokeWidth={1.4}
                       strokeLinecap="round"
                       fill="none"
@@ -226,13 +226,13 @@ export function PipelineDiagram({
                   )}
                   {showFlow && (
                     <g>
-                      <circle r="4.5" fill={es.status === "error" ? "#fb7185" : "#b9d7ff"} filter="url(#glow-blue)">
+                      <circle r="4.5" fill={es.status === "error" ? "#fb7185" : "#b6f36b"} filter="url(#glow-cyan)">
                         <animateMotion dur="1.35s" repeatCount="indefinite" path={edge.path} />
                       </circle>
                       <circle r="2" fill="#ffffff">
                         <animateMotion dur="1.35s" repeatCount="indefinite" path={edge.path} />
                       </circle>
-                      <circle r="10" fill={es.status === "error" ? "rgba(251,113,133,0.18)" : "rgba(110,168,255,0.18)"}>
+                      <circle r="10" fill={es.status === "error" ? "rgba(251,113,133,0.18)" : "rgba(182,243,107,0.18)"}>
                         <animateMotion dur="1.35s" repeatCount="indefinite" path={edge.path} />
                       </circle>
                     </g>
@@ -241,10 +241,10 @@ export function PipelineDiagram({
               );
             })}
 
-            <text x="1085" y="168" fill={branch === "dev" ? "rgba(110,231,183,0.9)" : "rgba(255,255,255,0.2)"} fontSize="10" fontFamily="var(--font-geist-mono), monospace" letterSpacing="0.08em">
+            <text x="1085" y="168" fill={branch === "dev" ? "rgba(182,243,107,0.9)" : "rgba(255,255,255,0.2)"} fontSize="10" fontFamily="var(--font-geist-mono), monospace" letterSpacing="0.08em">
               DEV PATH
             </text>
-            <text x="1085" y="452" fill={branch === "main" ? "rgba(167,169,255,0.95)" : "rgba(255,255,255,0.2)"} fontSize="10" fontFamily="var(--font-geist-mono), monospace" letterSpacing="0.08em">
+            <text x="1085" y="452" fill={branch === "main" ? "rgba(101,217,232,0.95)" : "rgba(255,255,255,0.2)"} fontSize="10" fontFamily="var(--font-geist-mono), monospace" letterSpacing="0.08em">
               MAIN PATH
             </text>
 
@@ -253,7 +253,7 @@ export function PipelineDiagram({
                 {["e-dev-gh","e-gh-wh","e-wh-jk","e-docker-composer","e-composer-migrate","e-migrate-opt","e-opt-queue","e-queue-perms","e-perms-success"].map((id, i) => {
                   const p = pipelineEdges.find(e => e.id === id)?.path || "";
                   return (
-                    <circle key={`ambient-${id}`} r="1.8" fill="rgba(139,140,248,0.25)">
+                    <circle key={`ambient-${id}`} r="1.8" fill="rgba(101,217,232,0.25)">
                       <animateMotion dur={`${4.2 + i * 0.35}s`} repeatCount="indefinite" path={p} />
                     </circle>
                   );

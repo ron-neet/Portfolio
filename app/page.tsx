@@ -2,14 +2,17 @@ import { Navbar } from "@/components/layout/navbar";
 import { Footer } from "@/components/layout/footer";
 import { Hero } from "@/components/sections/hero";
 import { Marquee } from "@/components/sections/marquee";
+import { Overview } from "@/components/sections/overview";
 import { About } from "@/components/sections/about";
-import { Experience } from "@/components/sections/experience";
 import { Skills } from "@/components/sections/skills";
-import { Projects } from "@/components/sections/projects";
-import { Education } from "@/components/sections/education";
+import { TechnologyEcosystem } from "@/components/sections/ecosystem";
+import { Projects, AllProjects } from "@/components/sections/projects";
+import { Experience } from "@/components/sections/experience";
+import { Education, Certifications } from "@/components/sections/education";
+import { Engineering } from "@/components/sections/engineering";
+import { JenkinsPipeline } from "@/components/pipeline/jenkins-pipeline";
 import { Contact } from "@/components/sections/contact";
 import { BackToTop } from "@/components/ui/back-to-top";
-import { JenkinsPipeline } from "@/components/pipeline/jenkins-pipeline";
 
 export default function Home() {
   return (
@@ -18,12 +21,17 @@ export default function Home() {
       <main id="main-content" className="relative">
         <Hero />
         <Marquee />
+        <Overview />
         <About />
-        <Projects />
-        <JenkinsPipeline />
         <Skills />
+        <TechnologyEcosystem />
+        <Projects />
+        <AllProjects />
         <Experience />
         <Education />
+        <Certifications />
+        <Engineering />
+        <JenkinsPipeline />
         <Contact />
       </main>
       <Footer />

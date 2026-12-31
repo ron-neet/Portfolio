@@ -67,12 +67,12 @@ function statusLabel(status: PipelineRunStatus) {
 
 function statusTone(status: PipelineRunStatus) {
   switch (status) {
-    case "running": return "text-[#9ddfd0] bg-[#7ee7c0]/10 border-[#7ee7c0]/20";
+    case "running": return "text-[#b6f36b] bg-[#b6f36b]/10 border-[#b6f36b]/20";
     case "paused": return "text-amber-200 bg-amber-400/10 border-amber-400/20";
     case "awaiting_approval": return "text-amber-200 bg-amber-400/10 border-amber-400/20";
     case "success": return "text-emerald-200 bg-emerald-400/10 border-emerald-400/20";
     case "failed": return "text-rose-200 bg-rose-400/10 border-rose-400/20";
-    default: return "text-[#b8bbc3] bg-white/[0.04] border-white/[0.08]";
+    default: return "text-[#a0aab5] bg-white/[0.04] border-white/[0.08]";
   }
 }
 
@@ -283,9 +283,9 @@ export function JenkinsPipeline() {
   const isMain = state.branch === "main";
 
   return (
-    <section id="pipeline" className="relative min-h-[100svh] overflow-hidden bg-[#0e1214] px-4 py-6 text-white sm:px-6 lg:px-8 lg:py-7">
+    <section id="pipeline" className="relative min-h-[100svh] overflow-hidden bg-[#080a0c] px-4 py-6 text-white sm:px-6 lg:px-8 lg:py-7">
       <div className="pointer-events-none absolute inset-0">
-        <div className="absolute inset-0 bg-[radial-gradient(ellipse_70%_55%_at_50%_25%,rgba(78,168,150,0.16),transparent_70%)]" />
+        <div className="absolute inset-0 bg-[radial-gradient(ellipse_70%_55%_at_50%_25%,rgba(182,243,107,0.08),transparent_70%)]" />
         <div className="absolute inset-0 bg-[linear-gradient(to_right,rgba(255,255,255,0.018)_1px,transparent_1px),linear-gradient(to_bottom,rgba(255,255,255,0.018)_1px,transparent_1px)] bg-[size:44px_44px]" />
         <div className="absolute top-0 left-0 right-0 h-px bg-white/10" />
       </div>
@@ -294,25 +294,25 @@ export function JenkinsPipeline() {
         <div className="flex flex-col gap-3 xl:flex-row xl:items-end xl:justify-between">
           <div className="max-w-[980px]">
             <div className="flex flex-wrap items-center gap-3">
-              <p className="inline-flex items-center gap-3 font-display text-[11px] font-600 tracking-[0.24em] text-[#9fd8ca] uppercase">
-                <span className="h-px w-7 bg-[#7ee7c0]" />
+              <p className="inline-flex items-center gap-3 font-display text-[11px] font-600 tracking-[0.24em] text-[#b6f36b] uppercase">
+                <span className="h-px w-7 bg-[#b6f36b]" />
                 CI/CD Pipeline
               </p>
-              <span className="inline-flex items-center gap-2 rounded-full border border-white/10 bg-white/[0.04] px-2.5 py-1 font-mono text-[10px] tracking-[0.08em] text-[#c9cfce]">
-                <span className={`h-1.5 w-1.5 rounded-full ${state.runStatus === "running" ? "bg-[#7ee7c0] animate-pulse" : state.runStatus === "awaiting_approval" ? "bg-amber-400 animate-pulse" : state.runStatus === "success" ? "bg-emerald-400" : state.runStatus === "failed" ? "bg-rose-400" : "bg-[#6f7776]"}`} />
+              <span className="inline-flex items-center gap-2 rounded-full border border-white/10 bg-white/[0.04] px-2.5 py-1 font-mono text-[10px] tracking-[0.08em] text-[#f5f7fa]">
+                <span className={`h-1.5 w-1.5 rounded-full ${state.runStatus === "running" ? "bg-[#b6f36b] animate-pulse" : state.runStatus === "awaiting_approval" ? "bg-amber-400 animate-pulse" : state.runStatus === "success" ? "bg-emerald-400" : state.runStatus === "failed" ? "bg-rose-400" : "bg-[#6f7776]"}`} />
                 LIVE SIMULATION
               </span>
-              <span className="inline-flex items-center gap-2 rounded-full border border-white/[0.08] bg-white/[0.03] px-2.5 py-1 font-mono text-[10px] tracking-[0.08em] text-[#8d9593]">
+              <span className="inline-flex items-center gap-2 rounded-full border border-white/[0.08] bg-white/[0.03] px-2.5 py-1 font-mono text-[10px] tracking-[0.08em] text-[#6d7883]">
                 <Info className="h-3 w-3" />
                 Simulated pipeline / not connected to a real Jenkins server
               </span>
             </div>
             <h2 className="mt-3 font-display text-[clamp(2rem,4.6vw,4.2rem)] font-700 leading-[0.92] tracking-[-0.045em] text-white">
               Deployment pipeline,
-              <span className="block text-[#8fdaca]">always in motion.</span>
+              <span className="block text-[#b6f36b]">always in motion.</span>
             </h2>
-            <p className="mt-3 max-w-[900px] text-[13px] leading-6 text-[#a3adaa] sm:text-[14px]">
-              A real-feeling Jenkins flow for <span className="text-[#e7eceb]">{pipelineConfig.repo}</span>: push triggers CI, validates the app, then deploys to staging or production with the guarded steps from the actual shell workflow.
+            <p className="mt-3 max-w-[900px] text-[13px] leading-6 text-[#a0aab5] sm:text-[14px]">
+              A real-feeling Jenkins flow for <span className="text-[#f5f7fa]">{pipelineConfig.repo}</span>: push triggers CI, validates the app, then deploys to staging or production with the guarded steps from the actual shell workflow.
             </p>
           </div>
 
@@ -322,46 +322,46 @@ export function JenkinsPipeline() {
                 const active = state.branch === b;
                 const disabled = state.runStatus === "running" || state.runStatus === "paused" || state.runStatus === "awaiting_approval";
                 return (
-                  <button key={b} type="button" onClick={() => onSelectBranch(b)} disabled={disabled} className={`inline-flex items-center gap-2 rounded-full px-3.5 py-2 font-display text-[11px] font-600 tracking-[0.08em] uppercase transition-all ${active ? "bg-[#7ee7c0] text-[#0f1a18] shadow-[0_8px_24px_rgba(126,231,192,0.2)]" : "text-[#a8b1af] hover:text-white"} ${disabled ? "cursor-not-allowed opacity-60" : ""}`}>
+                  <button key={b} type="button" onClick={() => onSelectBranch(b)} disabled={disabled} className={`inline-flex items-center gap-2 rounded-full px-3.5 py-2 font-display text-[11px] font-600 tracking-[0.08em] uppercase transition-all ${active ? "bg-[#b6f36b] text-[#0f1a18] shadow-[0_8px_24px_rgba(182,243,107,0.2)]" : "text-[#a0aab5] hover:text-white"} ${disabled ? "cursor-not-allowed opacity-60" : ""}`}>
                     <GitBranch className="h-3.5 w-3.5" />
                     {b}
                   </button>
                 );
               })}
             </div>
-            <button type="button" onClick={() => commit((s) => ({ ...s, autoLoop: !s.autoLoop }))} className={`inline-flex items-center gap-2 rounded-full border px-3.5 py-2 text-[12px] font-medium transition-all ${state.autoLoop ? "border-[#7ee7c0]/30 bg-[#7ee7c0]/10 text-[#d8fff2]" : "border-white/10 bg-white/[0.03] text-[#a8b1af] hover:text-white"}`}>
-              <Radio className={`h-3.5 w-3.5 ${state.autoLoop ? "text-[#7ee7c0]" : ""}`} />
+            <button type="button" onClick={() => commit((s) => ({ ...s, autoLoop: !s.autoLoop }))} className={`inline-flex items-center gap-2 rounded-full border px-3.5 py-2 text-[12px] font-medium transition-all ${state.autoLoop ? "border-[#b6f36b]/30 bg-[#b6f36b]/10 text-[#e5ffc2]" : "border-white/10 bg-white/[0.03] text-[#a0aab5] hover:text-white"}`}>
+              <Radio className={`h-3.5 w-3.5 ${state.autoLoop ? "text-[#b6f36b]" : ""}`} />
               Auto loop {state.autoLoop ? "on" : "off"}
             </button>
-            <button type="button" onClick={() => commit((s) => ({ ...s, autoApprove: !s.autoApprove }))} className={`inline-flex items-center gap-2 rounded-full border px-3.5 py-2 text-[12px] font-medium transition-all ${state.autoApprove ? "border-[#7ee7c0]/30 bg-[#7ee7c0]/10 text-[#d8fff2]" : "border-white/10 bg-white/[0.03] text-[#a8b1af] hover:text-white"}`}>
-              <ShieldAlert className={`h-3.5 w-3.5 ${state.autoApprove ? "text-[#7ee7c0]" : ""}`} />
+            <button type="button" onClick={() => commit((s) => ({ ...s, autoApprove: !s.autoApprove }))} className={`inline-flex items-center gap-2 rounded-full border px-3.5 py-2 text-[12px] font-medium transition-all ${state.autoApprove ? "border-[#b6f36b]/30 bg-[#b6f36b]/10 text-[#e5ffc2]" : "border-white/10 bg-white/[0.03] text-[#a0aab5] hover:text-white"}`}>
+              <ShieldAlert className={`h-3.5 w-3.5 ${state.autoApprove ? "text-[#b6f36b]" : ""}`} />
               Auto approve {state.autoApprove ? "on" : "off"}
             </button>
           </div>
         </div>
 
         <div className="grid gap-2.5 md:grid-cols-4">
-          <div className="rounded-xl border border-white/[0.08] bg-white/[0.03] px-4 py-3">
+          <div className="rounded-[2px] border border-white/[0.08] bg-white/[0.03] px-4 py-3">
             <div className="flex items-center justify-between gap-3">
-              <p className="font-mono text-[10px] tracking-[0.16em] text-[#848d8b] uppercase">Status</p>
-              <Activity className="h-3.5 w-3.5 text-[#7f8886]" />
+              <p className="font-mono text-[10px] tracking-[0.16em] text-[#6d7883] uppercase">Status</p>
+              <Activity className="h-3.5 w-3.5 text-[#6d7883]" />
             </div>
             <div className="mt-2 flex items-center gap-2">
               <span className={`inline-flex items-center rounded-full border px-2.5 py-1 text-[11px] font-medium ${statusTone(state.runStatus)}`}>{statusLabel(state.runStatus)}</span>
               {state.runStatus === "awaiting_approval" && state.approvalCountdown != null && <span className="font-mono text-[10px] text-amber-200/80">auto in {state.approvalCountdown}s</span>}
             </div>
           </div>
-          <div className="rounded-xl border border-white/[0.08] bg-white/[0.03] px-4 py-3">
-            <div className="flex items-center justify-between gap-3"><p className="font-mono text-[10px] tracking-[0.16em] text-[#848d8b] uppercase">Active stage</p><Workflow className="h-3.5 w-3.5 text-[#7f8886]" /></div>
-            <p className="mt-2 truncate text-[14px] font-medium text-[#f2f5f4]">{activeStep?.label ?? (state.runStatus === "success" ? "Deployment complete" : state.runStatus === "failed" ? "Stopped on error" : "Ready")}</p>
+          <div className="rounded-[2px] border border-white/[0.08] bg-white/[0.03] px-4 py-3">
+            <div className="flex items-center justify-between gap-3"><p className="font-mono text-[10px] tracking-[0.16em] text-[#6d7883] uppercase">Active stage</p><Workflow className="h-3.5 w-3.5 text-[#6d7883]" /></div>
+            <p className="mt-2 truncate text-[14px] font-medium text-[#f5f7fa]">{activeStep?.label ?? (state.runStatus === "success" ? "Deployment complete" : state.runStatus === "failed" ? "Stopped on error" : "Ready")}</p>
           </div>
-          <div className="rounded-xl border border-white/[0.08] bg-white/[0.03] px-4 py-3">
-            <div className="flex items-center justify-between gap-3"><p className="font-mono text-[10px] tracking-[0.16em] text-[#848d8b] uppercase">Build / time</p><Clock className="h-3.5 w-3.5 text-[#7f8886]" /></div>
-            <p className="mt-2 text-[14px] font-medium text-[#f2f5f4]">#{state.buildNumber} <span className="mx-2 text-white/20">/</span> <span className="font-mono text-[13px] text-[#d6dad9]">{formatTime(state.elapsedSeconds)}</span></p>
+          <div className="rounded-[2px] border border-white/[0.08] bg-white/[0.03] px-4 py-3">
+            <div className="flex items-center justify-between gap-3"><p className="font-mono text-[10px] tracking-[0.16em] text-[#6d7883] uppercase">Build / time</p><Clock className="h-3.5 w-3.5 text-[#6d7883]" /></div>
+            <p className="mt-2 text-[14px] font-medium text-[#f5f7fa]">#{state.buildNumber} <span className="mx-2 text-white/20">/</span> <span className="font-mono text-[13px] text-[#d6dad9]">{formatTime(state.elapsedSeconds)}</span></p>
           </div>
-          <div className="rounded-xl border border-white/[0.08] bg-white/[0.03] px-4 py-3">
-            <div className="flex items-center justify-between gap-3"><p className="font-mono text-[10px] tracking-[0.16em] text-[#848d8b] uppercase">Environment</p><Server className="h-3.5 w-3.5 text-[#7f8886]" /></div>
-            <p className="mt-2 text-[14px] font-medium text-[#f2f5f4]">{isMain ? pipelineConfig.productionContainer : pipelineConfig.stagingContainer}</p>
+          <div className="rounded-[2px] border border-white/[0.08] bg-white/[0.03] px-4 py-3">
+            <div className="flex items-center justify-between gap-3"><p className="font-mono text-[10px] tracking-[0.16em] text-[#6d7883] uppercase">Environment</p><Server className="h-3.5 w-3.5 text-[#6d7883]" /></div>
+            <p className="mt-2 text-[14px] font-medium text-[#f5f7fa]">{isMain ? pipelineConfig.productionContainer : pipelineConfig.stagingContainer}</p>
           </div>
         </div>
 
@@ -369,12 +369,12 @@ export function JenkinsPipeline() {
           <div className="flex min-h-[54vh] min-w-0 flex-col xl:min-h-0">
             <div className="mb-2 flex flex-wrap items-center justify-between gap-2">
               <div className="flex min-w-0 flex-wrap items-center gap-x-3 gap-y-1">
-                <p className="font-mono text-[10px] tracking-[0.14em] text-[#848d8b] uppercase">Pipeline flow</p>
-                <p className="truncate text-[11px] text-[#9aa3a1]">{state.message}</p>
+                <p className="font-mono text-[10px] tracking-[0.14em] text-[#6d7883] uppercase">Pipeline flow</p>
+                <p className="truncate text-[11px] text-[#a0aab5]">{state.message}</p>
               </div>
-              <div className="flex items-center gap-2 text-[10px] font-mono text-[#848d8b]">
+              <div className="flex items-center gap-2 text-[10px] font-mono text-[#6d7883]">
                 <span className="hidden sm:inline">progress</span>
-                <div className="h-1.5 w-28 overflow-hidden rounded-full bg-white/[0.06]"><motion.div className="h-full rounded-full bg-gradient-to-r from-[#7ee7c0] to-emerald-400" animate={{ width: `${progressPct}%` }} transition={{ duration: 0.4, ease: "easeOut" }} /></div>
+                <div className="h-1.5 w-28 overflow-hidden rounded-full bg-white/[0.06]"><motion.div className="h-full rounded-full bg-gradient-to-r from-[#b6f36b] to-emerald-400" animate={{ width: `${progressPct}%` }} transition={{ duration: 0.4, ease: "easeOut" }} /></div>
                 <span className="w-8 text-right text-[#cfd6d4]">{progressPct}%</span>
               </div>
             </div>
@@ -385,18 +385,18 @@ export function JenkinsPipeline() {
 
             <div className="mt-3 flex flex-wrap items-center gap-2">
               {canRun ? (
-                <button type="button" onClick={() => startRun({ failAtStepId: null })} className="inline-flex items-center gap-2 rounded-full bg-[#7ee7c0] px-4 py-2.5 font-display text-[11px] font-700 tracking-[0.1em] text-[#10211d] uppercase transition-all hover:-translate-y-0.5 hover:bg-[#98f0d1]">
+                <button type="button" onClick={() => startRun({ failAtStepId: null })} className="inline-flex items-center gap-2 rounded-full bg-[#b6f36b] px-4 py-2.5 font-display text-[11px] font-700 tracking-[0.1em] text-[#10211d] uppercase transition-all hover:-translate-y-0.5 hover:bg-[#c9fa84]">
                   <Play className="h-3.5 w-3.5" />{state.runStatus === "idle" ? "Start Pipeline" : "Run Again"}
                 </button>
               ) : state.runStatus === "running" ? (
-                <button type="button" onClick={pause} className="inline-flex items-center gap-2 rounded-full border border-white/10 bg-white/[0.04] px-4 py-2.5 text-[12px] font-medium text-[#eceeed] transition-all hover:bg-white/[0.08]"><Pause className="h-3.5 w-3.5" />Pause</button>
+                <button type="button" onClick={pause} className="inline-flex items-center gap-2 rounded-full border border-white/10 bg-white/[0.04] px-4 py-2.5 text-[12px] font-medium text-[#f5f7fa] transition-all hover:bg-white/[0.08]"><Pause className="h-3.5 w-3.5" />Pause</button>
               ) : state.runStatus === "paused" ? (
-                <button type="button" onClick={resume} className="inline-flex items-center gap-2 rounded-full bg-[#7ee7c0] px-4 py-2.5 font-display text-[11px] font-700 tracking-[0.1em] text-[#10211d] uppercase transition-all hover:bg-[#98f0d1]"><Play className="h-3.5 w-3.5" />Resume</button>
+                <button type="button" onClick={resume} className="inline-flex items-center gap-2 rounded-full bg-[#b6f36b] px-4 py-2.5 font-display text-[11px] font-700 tracking-[0.1em] text-[#10211d] uppercase transition-all hover:bg-[#c9fa84]"><Play className="h-3.5 w-3.5" />Resume</button>
               ) : (
                 <button type="button" onClick={approve} className="inline-flex items-center gap-2 rounded-full bg-amber-300 px-4 py-2.5 font-display text-[11px] font-700 tracking-[0.1em] text-[#1f1a0f] uppercase transition-all hover:bg-amber-200"><ShieldAlert className="h-3.5 w-3.5" />Approve & Deploy</button>
               )}
 
-              <button type="button" onClick={() => reset(state.branch)} className="inline-flex items-center gap-2 rounded-full border border-white/10 bg-white/[0.03] px-4 py-2.5 text-[12px] font-medium text-[#d9dddd] transition-all hover:bg-white/[0.07] hover:text-white"><RotateCcw className="h-3.5 w-3.5" />Restart</button>
+              <button type="button" onClick={() => reset(state.branch)} className="inline-flex items-center gap-2 rounded-full border border-white/10 bg-white/[0.03] px-4 py-2.5 text-[12px] font-medium text-[#a0aab5] transition-all hover:bg-white/[0.07] hover:text-white"><RotateCcw className="h-3.5 w-3.5" />Restart</button>
 
               {isMain && state.runStatus !== "running" && state.runStatus !== "paused" && state.runStatus !== "awaiting_approval" && (
                 <button type="button" onClick={() => startRun({ branch: "main", failAtStepId: null, buildNumber: state.buildNumber + 1 })} className="inline-flex items-center gap-2 rounded-full border border-emerald-400/20 bg-emerald-400/[0.08] px-4 py-2.5 text-[12px] font-medium text-emerald-100 transition-all hover:bg-emerald-400/[0.14]"><CheckCircle2 className="h-3.5 w-3.5" />Simulate Success</button>
@@ -407,39 +407,39 @@ export function JenkinsPipeline() {
             </div>
           </div>
 
-          <div className="min-h-0 rounded-2xl border border-white/[0.08] bg-[#121618]/80 p-4 backdrop-blur-sm">
+          <div className="min-h-0 rounded-[2px] border border-white/[0.08] bg-[#101418]/80 p-4 backdrop-blur-sm">
             <div className="flex items-center justify-between gap-3">
-              <p className="font-mono text-[10px] tracking-[0.16em] text-[#848d8b] uppercase">Stage details</p>
-              <span className={`inline-flex items-center gap-1.5 rounded-full border px-2 py-1 text-[10px] font-mono uppercase tracking-[0.08em] ${selectedStatus === "success" ? "border-emerald-400/25 bg-emerald-400/10 text-emerald-200" : selectedStatus === "active" ? "border-[#7ee7c0]/25 bg-[#7ee7c0]/10 text-[#c9f7e8]" : selectedStatus === "waiting" ? "border-amber-400/25 bg-amber-400/10 text-amber-200" : selectedStatus === "error" ? "border-rose-400/25 bg-rose-400/10 text-rose-200" : "border-white/10 bg-white/[0.04] text-[#b8bfbd]"}`}>{selectedStatus}</span>
+              <p className="font-mono text-[10px] tracking-[0.16em] text-[#6d7883] uppercase">Stage details</p>
+              <span className={`inline-flex items-center gap-1.5 rounded-full border px-2 py-1 text-[10px] font-mono uppercase tracking-[0.08em] ${selectedStatus === "success" ? "border-emerald-400/25 bg-emerald-400/10 text-emerald-200" : selectedStatus === "active" ? "border-[#b6f36b]/25 bg-[#b6f36b]/10 text-[#e5ffc2]" : selectedStatus === "waiting" ? "border-amber-400/25 bg-amber-400/10 text-amber-200" : selectedStatus === "error" ? "border-rose-400/25 bg-rose-400/10 text-rose-200" : "border-white/10 bg-white/[0.04] text-[#b8bfbd]"}`}>{selectedStatus}</span>
             </div>
 
             <AnimatePresence mode="wait">
               <motion.div key={selectedNode.id} initial={reduce ? false : { opacity: 0, y: 6 }} animate={{ opacity: 1, y: 0 }} exit={reduce ? { opacity: 0 } : { opacity: 0, y: -6 }} transition={{ duration: 0.2 }} className="mt-4">
                 <p className="font-display text-[22px] font-600 leading-tight tracking-[-0.02em] text-white">{selectedNode.label}</p>
-                <p className="mt-1 text-[13px] text-[#8fdaca]">{(selectedNode.sublabel ?? "")}</p>
-                <p className="mt-4 text-[13px] leading-6 text-[#a8b1af]">{selectedNode.meta ?? "Pipeline stage"}</p>
+                <p className="mt-1 text-[13px] text-[#b6f36b]">{(selectedNode.sublabel ?? "")}</p>
+                <p className="mt-4 text-[13px] leading-6 text-[#a0aab5]">{selectedNode.meta ?? "Pipeline stage"}</p>
                 <div className="mt-4 space-y-2">
                   {selectedNode.details.map((d) => (
-                    <div key={d} className="flex gap-2.5 text-[12px] leading-5 text-[#c8cfcd]"><span className="mt-[7px] h-1 w-1 flex-none rounded-full bg-[#7ee7c0]/80" /><span>{d}</span></div>
+                    <div key={d} className="flex gap-2.5 text-[12px] leading-5 text-[#a0aab5]"><span className="mt-[7px] h-1 w-1 flex-none rounded-full bg-[#b6f36b]/80" /><span>{d}</span></div>
                   ))}
                 </div>
               </motion.div>
             </AnimatePresence>
 
             <div className="mt-5 border-t border-white/[0.07] pt-4">
-              <p className="font-mono text-[10px] tracking-[0.16em] text-[#848d8b] uppercase">Live context</p>
+              <p className="font-mono text-[10px] tracking-[0.16em] text-[#6d7883] uppercase">Live context</p>
               <div className="mt-3 space-y-2.5 text-[12px]">
-                <div className="flex items-center justify-between gap-3"><span className="text-[#8d9593]">Branch</span><span className="font-mono text-[#e7eceb]">{state.branch}</span></div>
-                <div className="flex items-center justify-between gap-3"><span className="text-[#8d9593]">Target</span><span className="font-mono text-[#e7eceb]">{isMain ? "production" : "staging"}</span></div>
-                <div className="flex items-center justify-between gap-3"><span className="text-[#8d9593]">Container</span><span className="font-mono text-[#e7eceb]">{isMain ? pipelineConfig.productionContainer : pipelineConfig.stagingContainer}</span></div>
-                <div className="flex items-center justify-between gap-3"><span className="text-[#8d9593]">Repo</span><span className="inline-flex items-center gap-1.5 font-mono text-[#e7eceb]"><Github className="h-3 w-3 text-[#8d9593]" />{pipelineConfig.repo}</span></div>
-                <div className="flex items-center justify-between gap-3"><span className="text-[#8d9593]">DB (prod)</span><span className="inline-flex items-center gap-1.5 font-mono text-[#e7eceb]"><Database className="h-3 w-3 text-[#8d9593]" />{pipelineConfig.productionDbContainer}</span></div>
+                <div className="flex items-center justify-between gap-3"><span className="text-[#6d7883]">Branch</span><span className="font-mono text-[#f5f7fa]">{state.branch}</span></div>
+                <div className="flex items-center justify-between gap-3"><span className="text-[#6d7883]">Target</span><span className="font-mono text-[#f5f7fa]">{isMain ? "production" : "staging"}</span></div>
+                <div className="flex items-center justify-between gap-3"><span className="text-[#6d7883]">Container</span><span className="font-mono text-[#f5f7fa]">{isMain ? pipelineConfig.productionContainer : pipelineConfig.stagingContainer}</span></div>
+                <div className="flex items-center justify-between gap-3"><span className="text-[#6d7883]">Repo</span><span className="inline-flex items-center gap-1.5 font-mono text-[#f5f7fa]"><Github className="h-3 w-3 text-[#6d7883]" />{pipelineConfig.repo}</span></div>
+                <div className="flex items-center justify-between gap-3"><span className="text-[#6d7883]">DB (prod)</span><span className="inline-flex items-center gap-1.5 font-mono text-[#f5f7fa]"><Database className="h-3 w-3 text-[#6d7883]" />{pipelineConfig.productionDbContainer}</span></div>
               </div>
             </div>
 
-            <div className="mt-5 rounded-xl border border-white/[0.07] bg-white/[0.02] p-3">
-              <p className="font-mono text-[10px] tracking-[0.14em] text-[#848d8b] uppercase">How it works</p>
-              <p className="mt-2 text-[11px] leading-5 text-[#9aa3a1]">
+            <div className="mt-5 rounded-[2px] border border-white/[0.07] bg-white/[0.02] p-3">
+              <p className="font-mono text-[10px] tracking-[0.14em] text-[#6d7883] uppercase">How it works</p>
+              <p className="mt-2 text-[11px] leading-5 text-[#a0aab5]">
                 {state.branch === "dev" ? "Dev runs automatically after CI: deploy to staging, migrate, optimize, and restart queue." : state.autoApprove ? "Main runs CI, then simulates a manual approval after a short delay, then performs backup + production deploy steps." : "Main runs CI, then waits for manual approval before backup + production deploy steps."}
               </p>
             </div>

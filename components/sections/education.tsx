@@ -1,69 +1,140 @@
 import { Award, GraduationCap } from "lucide-react";
 import { Reveal } from "@/components/ui/reveal";
+import { SectionHeader } from "@/components/ui/section-header";
 import { certification, education } from "@/data/site";
 
 export function Education() {
   return (
-    <section id="education" className="relative bg-[#f2eeea] px-5 py-20 sm:px-8 sm:py-28 lg:px-12 lg:py-32">
-      <div className="mx-auto max-w-[1600px]">
-        <div className="grid gap-10 lg:grid-cols-12 lg:items-end">
-          <div className="lg:col-span-7">
-            <Reveal>
-              <p className="section-label">Education</p>
-            </Reveal>
-            <Reveal delay={0.05}>
-              <h2 className="display-heading mt-6 text-[clamp(2.2rem,5.8vw,5rem)]">
-                <span className="block">Foundation &amp;</span>
-                <span className="block text-[#6a6560]">growth<span className="text-[#7ee7c0]">.</span></span>
-              </h2>
-            </Reveal>
-          </div>
-          <Reveal delay={0.1} className="lg:col-span-5">
-            <p className="max-w-[420px] text-[15px] leading-8 text-[#5f5a55] lg:ml-auto">
+    <section id="education" className="section-shell bg-[var(--bg-2)]">
+      <div className="section-inner">
+        <SectionHeader
+          index="08"
+          eyebrow="Education"
+          title={
+            <>
+              <span className="block">Foundation &amp;</span>
+              <span className="block muted-word">
+                growth<span className="text-[var(--accent)]">.</span>
+              </span>
+            </>
+          }
+          description={
+            <p>
               Academic grounding and continuous learning that support my engineering work.
             </p>
-          </Reveal>
-        </div>
+          }
+        />
 
-        <div className="mt-14 grid gap-6 lg:grid-cols-2">
-          <Reveal delay={0.05}>
-            <article className="group h-full border border-black/[0.08] bg-[#f5f1ec] p-7 transition-all duration-300 hover:bg-white sm:p-9">
-              <div className="flex items-start justify-between gap-4">
-                <div className="flex h-12 w-12 items-center justify-center rounded-full border border-black/[0.1] bg-white text-[#111]">
-                  <GraduationCap className="h-5 w-5" />
-                </div>
-                <span className="font-display text-[11px] tracking-[0.16em] text-[#8a847d]">01</span>
+        <Reveal delay={0.08}>
+          <article className="mt-14 grid gap-8 border-y border-white/10 py-10 lg:grid-cols-12 lg:items-center lg:py-14">
+            <div className="flex items-center gap-5 lg:col-span-4">
+              <span className="flex h-14 w-14 flex-none items-center justify-center border border-[var(--accent)]/35 bg-[var(--accent)]/[0.06] text-[var(--accent)]">
+                <GraduationCap className="h-6 w-6" aria-hidden="true" />
+              </span>
+              <div>
+                <p className="font-mono text-[10px] tracking-[0.18em] text-[var(--accent)] uppercase">
+                  Degree / 01
+                </p>
+                <p className="mt-1 font-mono text-[10px] tracking-[0.12em] text-[var(--dim)] uppercase">
+                  Academic qualification
+                </p>
               </div>
-              <p className="mt-8 font-display text-[11px] font-600 tracking-[0.2em] text-[#7a756f] uppercase">Degree</p>
-              <h3 className="mt-4 font-display text-[28px] font-600 leading-[1.12] tracking-[-0.03em] text-[#111] sm:text-[34px]">
+            </div>
+
+            <div className="lg:col-span-8">
+              <h3 className="font-display text-[clamp(1.8rem,3.4vw,3rem)] font-600 leading-[1.08] tracking-[-0.035em] text-[var(--text)]">
                 {education.degree}
               </h3>
-              <div className="mt-8 space-y-2 border-t border-black/[0.08] pt-6">
-                <p className="text-[16px] font-medium text-[#222]">{education.institution}</p>
-                <p className="text-[14px] leading-7 text-[#66605a]">{education.university}</p>
-              </div>
-            </article>
-          </Reveal>
-
-          <Reveal delay={0.1}>
-            <article className="group h-full border border-black/[0.08] bg-[#f5f1ec] p-7 transition-all duration-300 hover:bg-white sm:p-9">
-              <div className="flex items-start justify-between gap-4">
-                <div className="flex h-12 w-12 items-center justify-center rounded-full border border-black/[0.1] bg-white text-[#111]">
-                  <Award className="h-5 w-5" />
+              <div className="mt-8 grid gap-6 border-t border-white/10 pt-6 sm:grid-cols-2">
+                <div>
+                  <p className="font-mono text-[10px] tracking-[0.18em] text-[var(--dim)] uppercase">
+                    Institution
+                  </p>
+                  <p className="mt-2 text-[17px] font-medium text-[var(--text)]">
+                    {education.institution}
+                  </p>
                 </div>
-                <span className="font-display text-[11px] tracking-[0.16em] text-[#8a847d]">02</span>
+                <div>
+                  <p className="font-mono text-[10px] tracking-[0.18em] text-[var(--dim)] uppercase">
+                    University
+                  </p>
+                  <p className="mt-2 text-[16px] leading-7 text-[var(--muted)]">
+                    {education.university}
+                  </p>
+                </div>
               </div>
-              <p className="mt-8 font-display text-[11px] font-600 tracking-[0.2em] text-[#7a756f] uppercase">Certification</p>
-              <h3 className="mt-4 font-display text-[28px] font-600 leading-[1.12] tracking-[-0.03em] text-[#111] sm:text-[34px]">
+            </div>
+          </article>
+        </Reveal>
+      </div>
+    </section>
+  );
+}
+
+export function Certifications() {
+  return (
+    <section id="certifications" className="section-shell bg-[var(--bg)]">
+      <div className="section-inner">
+        <SectionHeader
+          index="09"
+          eyebrow="Certifications & Achievements"
+          title={
+            <>
+              <span className="block">Credited</span>
+              <span className="block muted-word">
+                learning<span className="text-[var(--accent)]">.</span>
+              </span>
+            </>
+          }
+          description={
+            <p>
+              Professional learning and credentials supporting cloud and infrastructure work.
+            </p>
+          }
+        />
+
+        <Reveal delay={0.08}>
+          <article className="mt-14 grid gap-8 border-y border-white/10 py-10 lg:grid-cols-12 lg:items-center lg:py-14">
+            <div className="flex items-center gap-5 lg:col-span-4">
+              <span className="flex h-14 w-14 flex-none items-center justify-center border border-[var(--accent-cyan)]/35 bg-[var(--accent-cyan)]/[0.06] text-[var(--accent-cyan)]">
+                <Award className="h-6 w-6" aria-hidden="true" />
+              </span>
+              <div>
+                <p className="font-mono text-[10px] tracking-[0.18em] text-[var(--accent)] uppercase">
+                  Certification / 01
+                </p>
+                <p className="mt-1 font-mono text-[10px] tracking-[0.12em] text-[var(--dim)] uppercase">
+                  Cloud fundamentals
+                </p>
+              </div>
+            </div>
+
+            <div className="lg:col-span-8">
+              <h3 className="font-display text-[clamp(1.8rem,3.4vw,3rem)] font-600 leading-[1.08] tracking-[-0.035em] text-[var(--text)]">
                 {certification.name}
               </h3>
-              <div className="mt-8 space-y-2 border-t border-black/[0.08] pt-6">
-                <p className="text-[16px] font-medium text-[#222]">{certification.issuer}</p>
-                <p className="text-[14px] leading-7 text-[#66605a]">Foundational understanding of AWS cloud concepts, services, security, and pricing.</p>
+              <div className="mt-8 grid gap-6 border-t border-white/10 pt-6 sm:grid-cols-2">
+                <div>
+                  <p className="font-mono text-[10px] tracking-[0.18em] text-[var(--dim)] uppercase">
+                    Issuer
+                  </p>
+                  <p className="mt-2 text-[17px] font-medium text-[var(--text)]">
+                    {certification.issuer}
+                  </p>
+                </div>
+                <div>
+                  <p className="font-mono text-[10px] tracking-[0.18em] text-[var(--dim)] uppercase">
+                    Scope
+                  </p>
+                  <p className="mt-2 text-[15px] leading-7 text-[var(--muted)]">
+                    Foundational understanding of AWS cloud concepts, services, security, and
+                    pricing.
+                  </p>
+                </div>
               </div>
-            </article>
-          </Reveal>
-        </div>
+            </div>
+          </article>
+        </Reveal>
       </div>
     </section>
   );

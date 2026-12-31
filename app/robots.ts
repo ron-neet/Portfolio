@@ -1,7 +1,7 @@
 import type { MetadataRoute } from "next";
 
 export default function robots(): MetadataRoute.Robots {
-  const base = "https://ronit-shrestha.vercel.app";
+  const base = "https://ronits.com.np";
   return {
     rules: {
       userAgent: "*",
